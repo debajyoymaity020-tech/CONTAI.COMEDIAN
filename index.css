@@ -61,6 +61,8 @@
   .ticker-track{display:flex;width:max-content;animation:tick 22s linear infinite}
   .ticker span{padding-right:2.2rem;white-space:nowrap}
   @keyframes tick{to{transform:translateX(-50%)}}
+    .imglogooo{animation: hl 3s linear infinite;}
+  @keyframes hl{to{transform: rotate(360deg);}}
 
   /* ---------- ABOUT ---------- */
   .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
