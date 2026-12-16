@@ -157,3 +157,12 @@ footer{background:var(--yellow);color:var(--black);text-align:center;padding:22p
   .reveal{opacity:1;transform:none}
   .marquee{overflow-x:auto}
 }
+a{
+  text-decoration: none;
+}
+.creator-face a:active{
+  text-decoration: underline;
+}
+.creator-face a:hover{
+  text-decoration: underline;
+}

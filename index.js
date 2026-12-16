@@ -170,3 +170,22 @@ const cw=document.getElementById('cw');
 cw.addEventListener('click',function(){
   alert("This Feature is not avelable right now !!")
 })
+const c=document.getElementById('contai');
+let word="ontai Comedian";
+let type=true;
+let i=0;
+let ani=setInterval(function(){
+  if(type==true){
+    i++;
+  }
+  else{
+    i--;
+  }
+  c.innerText="C"+word.slice(0,i)+" |";
+  if(word.length==i){
+    type=false;
+  }
+  if(i==0){
+    type=true;
+  }
+},300)
