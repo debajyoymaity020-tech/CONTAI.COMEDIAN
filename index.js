@@ -42,20 +42,35 @@
     sections.forEach(function(s){ so.observe(s); });
   }
 
-  /* ---------- creators marquee (right to left, seamless loop) ---------- */
+  /* ---------- creators marquee: auto run + hand drag ---------- */
   var marquee = document.getElementById('marquee');
   var track = document.getElementById('track');
 
+  var mPos = 0;             /* how far the track has moved left */
+  var mSetWidth = 0;        /* width of one full set of cards */
+  var mSpeed = 70;          /* pixels per second, bigger number = faster */
+  var mHover = false;       /* mouse is over the marquee */
+  var mDrag = false;        /* user is holding and dragging */
+  var mMoved = false;       /* the drag really moved (not just a tap) */
+  var mStartX = 0;
+  var mStartPos = 0;
+  var mLast = 0;
+
+  /* JS moves the track now, so turn off the old CSS animation */
+  track.style.animation = 'none';
+  /* up/down still scrolls the page, left/right drags the cards */
+  marquee.style.touchAction = 'pan-y';
+  marquee.style.cursor = 'grab';
+
   function updateMarqueePause(){
-    /* while any card is flipped, the whole marquee stays paused */
     marquee.classList.toggle('paused', !!track.querySelector('.flipped'));
   }
 
   function buildMarquee(){
     track.querySelectorAll('.clone').forEach(function(n){ n.remove(); });
     var originals = Array.prototype.slice.call(track.children);
-    var setWidth = track.scrollWidth;
-    var copies = Math.ceil(marquee.offsetWidth / setWidth) + 1;
+    mSetWidth = track.scrollWidth;
+    var copies = Math.ceil(marquee.offsetWidth / mSetWidth) + 1;
     for (var i = 0; i < copies; i++) {
       originals.forEach(function(card){
         var c = card.cloneNode(true);
@@ -66,12 +81,77 @@
         track.appendChild(c);
       });
     }
-    track.style.setProperty('--shift', setWidth + 'px');
-    track.style.setProperty('--dur', (setWidth / 70) + 's');   /* 70px per second, bigger number = faster */
+    mPos = 0;
     updateMarqueePause();
   }
   buildMarquee();
-  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(buildMarquee, 200); });
+
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(buildMarquee, 200); });
+
+  function wrapPos(){
+    if (mSetWidth <= 0) return;
+    while (mPos >= mSetWidth) mPos -= mSetWidth;
+    while (mPos < 0) mPos += mSetWidth;
+  }
+
+  function marqueeFrame(ts){
+    if (!mLast) mLast = ts;
+    var dt = Math.min((ts - mLast) / 1000, 0.1);
+    mLast = ts;
+
+    var flipped = !!track.querySelector('.flipped');
+    if (!mHover && !mDrag && !flipped && !document.hidden && !reduceMotion) {
+      mPos += mSpeed * dt;
+    }
+    wrapPos();
+    track.style.transform = 'translate3d(' + (-mPos) + 'px,0,0)';
+    requestAnimationFrame(marqueeFrame);
+  }
+  requestAnimationFrame(marqueeFrame);
+
+  /* pause while the mouse is on the marquee */
+  marquee.addEventListener('pointerenter', function(e){
+    if (e.pointerType === 'mouse') mHover = true;
+  });
+  marquee.addEventListener('pointerleave', function(e){
+    if (e.pointerType === 'mouse') mHover = false;
+  });
+
+  /* drag with mouse or finger */
+  marquee.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    mDrag = true;
+    mMoved = false;
+    mStartX = e.clientX;
+    mStartPos = mPos;
+    marquee.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', function(e){
+    if (!mDrag) return;
+    var dx = e.clientX - mStartX;
+    if (Math.abs(dx) > 6) mMoved = true;
+    mPos = mStartPos - dx;
+  });
+  function endDrag(){
+    if (!mDrag) return;
+    mDrag = false;
+    marquee.style.cursor = 'grab';
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  /* stop the browser from dragging the photos like files */
+  marquee.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+  /* if it was a drag, do not flip the card */
+  track.addEventListener('click', function(e){
+    if (mMoved) {
+      e.stopPropagation();
+      e.preventDefault();
+      mMoved = false;
+    }
+  }, true);
 
   /* click (or Enter / Space) flips a creator card */
   track.addEventListener('click', function(e){
@@ -94,12 +174,12 @@
   var prevBtn = document.getElementById('vPrev');
   var nextBtn = document.getElementById('vNext');
 
-  var pos = 0;              /* exact scroll position (can be a decimal) */
-  var dir = 1;              /* 1 = content moves right to left, -1 = back */
-  var speed = 45;           /* pixels per second, bigger number = faster */
-  var hovering = false;     /* mouse is over the videos */
-  var locked = false;       /* a video was clicked and is probably playing */
-  var pausedUntil = 0;      /* short pause after touch / wheel / arrows */
+  var pos = 0;
+  var dir = 1;
+  var speed = 45;
+  var hovering = false;
+  var locked = false;
+  var pausedUntil = 0;
   var last = 0;
 
   function frame(ts){
@@ -120,12 +200,10 @@
   }
   requestAnimationFrame(frame);
 
-  /* keep our position in sync when the person scrolls by hand */
   scroller.addEventListener('scroll', function(){
     if (Math.abs(scroller.scrollLeft - pos) > 2) pos = scroller.scrollLeft;
   });
 
-  /* pause while the cursor is on the videos */
   scroller.addEventListener('pointerenter', function(e){
     if (e.pointerType === 'mouse') { hovering = true; }
   });
@@ -133,15 +211,10 @@
     if (e.pointerType === 'mouse') { hovering = false; }
   });
 
-  /* touch and wheel: pause for a moment, then continue */
   scroller.addEventListener('touchstart', function(){ pausedUntil = Date.now() + 4000; }, { passive: true });
   scroller.addEventListener('touchend',   function(){ pausedUntil = Date.now() + 2500; }, { passive: true });
   scroller.addEventListener('wheel',      function(){ pausedUntil = Date.now() + 2500; }, { passive: true });
 
-  /* Browsers cannot see inside Instagram's player, so we use this trick:
-     when someone clicks inside a video, the window loses focus to that iframe.
-     We treat that as "video is playing" and keep scrolling stopped until
-     they click anywhere else on the page (or press the status button). */
   window.addEventListener('blur', function(){
     setTimeout(function(){
       var a = document.activeElement;
@@ -152,7 +225,6 @@
     if (locked && !scroller.contains(e.target)) { locked = false; }
   });
 
-  /* arrows */
   function nudge(sign){
     pausedUntil = Date.now() + 3500;
     scroller.scrollBy({ left: sign * 370, behavior: 'smooth' });
@@ -162,22 +234,23 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
-const c=document.getElementById('contai');
-let word="ontai Comedian";
-let type=true;
-let i=0;
-let ani=setInterval(function(){
-  if(type==true){
+
+/* ---------- typing animation in the logo ---------- */
+const c = document.getElementById('contai');
+let word = "ontai Comedian";
+let type = true;
+let i = 0;
+let ani = setInterval(function(){
+  if (type == true) {
     i++;
-  }
-  else{
+  } else {
     i--;
   }
-  c.innerText="C"+word.slice(0,i)+" |";
-  if(word.length==i){
-    type=false;
+  c.innerText = "C" + word.slice(0, i) + " |";
+  if (word.length == i) {
+    type = false;
   }
-  if(i==0){
-    type=true;
+  if (i == 0) {
+    type = true;
   }
-},300)
+}, 300);
