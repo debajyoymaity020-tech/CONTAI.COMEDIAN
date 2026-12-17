@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,10 @@
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="collab.css">
 
+  <!-- EmailJS SDK -->
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Your JavaScript -->
   <script defer src="collab.js"></script>
 </head>
 
@@ -29,7 +33,9 @@
 
   <main class="collab">
 
-    <a class="back" href="index.html" data-back aria-label="Back">&#8592; Back</a>
+    <a class="back" href="index.html" data-back aria-label="Back">
+      &#8592; Back
+    </a>
 
     <div class="card" id="card">
 
@@ -37,51 +43,98 @@
 
       <form id="collabForm" novalidate>
 
+        <!-- NAME -->
         <div class="field">
           <label for="name">Your name <b>*</b></label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name">
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Enter your name"
+          >
           <small class="error"></small>
         </div>
 
+        <!-- EMAIL -->
         <div class="field">
           <label for="email">Email <b>*</b></label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email">
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="Enter your email"
+          >
           <small class="error"></small>
         </div>
 
+        <!-- PHONE -->
         <div class="field">
           <label for="phone">Phone number <b>*</b></label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10">
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="10-digit mobile number"
+            maxlength="10"
+          >
           <small class="error"></small>
         </div>
 
+        <!-- PLATFORM -->
         <fieldset class="field" id="platformField">
-          <legend>Which platform do you want to collaborate on? <b>*</b></legend>
+
+          <legend>
+            Which platform do you want to collaborate on? <b>*</b>
+          </legend>
 
           <label class="choice">
-            <input type="checkbox" name="platform" value="YouTube"> YouTube
+            <input type="checkbox" name="platform" value="YouTube">
+            YouTube
           </label>
+
           <label class="choice">
-            <input type="checkbox" name="platform" value="Facebook"> Facebook
+            <input type="checkbox" name="platform" value="Facebook">
+            Facebook
           </label>
+
           <label class="choice">
-            <input type="checkbox" name="platform" value="Instagram"> Instagram
+            <input type="checkbox" name="platform" value="Instagram">
+            Instagram
           </label>
 
           <small class="error"></small>
+
         </fieldset>
 
+        <!-- IDEA -->
         <div class="field">
-          <label for="idea">What type of video do you want to create with Contai Comedian?</label>
-          <textarea id="idea" name="idea" rows="8" placeholder="Share your collaboration idea..."></textarea>
+          <label for="idea">
+            What type of video do you want to create with Contai Comedian?
+          </label>
+
+          <textarea
+            id="idea"
+            name="idea"
+            rows="8"
+            placeholder="Share your collaboration idea..."
+          ></textarea>
+
           <small class="count" id="count">0 / 500 words</small>
           <small class="error"></small>
         </div>
 
+        <!-- RATING -->
         <fieldset class="field">
-          <legend>How many stars would you give Contai Comedian?</legend>
+
+          <legend>
+            How many stars would you give Contai Comedian?
+          </legend>
 
           <div class="stars" id="stars">
+
             <input type="radio" name="rating" id="s5" value="5">
             <label for="s5" title="Excellent">&#9733;</label>
 
@@ -96,18 +149,26 @@
 
             <input type="radio" name="rating" id="s1" value="1">
             <label for="s1" title="Poor">&#9733;</label>
+
           </div>
 
           <p id="ratingText" aria-live="polite"></p>
+
         </fieldset>
 
-        <button class="btn" type="submit">Submit</button>
+        <!-- SUBMIT -->
+        <button class="btn" type="submit">
+          Submit
+        </button>
 
+        <!-- SUBMISSION STATUS -->
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
 
       </form>
 
+      <!-- SUCCESS MESSAGE -->
       <div class="success" id="success" role="status" aria-live="polite" hidden>
+
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="45"></circle>
           <path d="M28 52 L44 68 L74 36"></path>
@@ -115,7 +176,11 @@
 
         <h2 id="thanks">Thank You!</h2>
 
-        <p>Your collaboration request has been submitted successfully. We will get back to you soon.</p>
+        <p>
+          Your collaboration request has been submitted successfully.
+          We will get back to you soon.
+        </p>
+
       </div>
 
     </div>

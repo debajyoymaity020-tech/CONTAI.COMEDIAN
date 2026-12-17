@@ -131,3 +131,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   console.log("Contai Comedian Collaboration System Ready!");
 });
+
+//cc ani
+let word="ontai Comedian";
+let type=true;
+let i=0;
+const ani=setInterval(function(){
+    if(type==true){
+        i++;
+    }
+    else{
+        i--;
+    }
+    const con=document.getElementById('con');
+    con.innerHTML="C"+word.slice(0,i)+" |";
+    if(word.length==i){
+        type=false;
+    }
+    if(i==0){
+        type=true;
+    }
+},300)
