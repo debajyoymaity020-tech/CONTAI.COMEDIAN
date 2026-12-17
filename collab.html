@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+
+  <title>Collab With Us | Contai Comedian</title>
+
+  <link rel="icon" type="image/jpeg" href="LOGO/CC_logo.jpg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="collab.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="collab.js"></script>
+</head>
+
+<body>
+
+  <header class="nav">
+    <a class="brand" href="index.html" data-back>
+      <img src="LOGO/CC_logo.jpg" alt="Contai Comedian logo">
+      <span id="con"></span>
+    </a>
+  </header>
+
+  <main class="collab">
+
+    <a class="back" href="index.html" data-back aria-label="Back">&#8592; Back</a>
+
+    <div class="card" id="card">
+
+      <h1>Collab With Us</h1>
+
+      <form id="collabForm" novalidate>
+
+        <div class="field">
+          <label for="name">Your name <b>*</b></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name">
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <b>*</b></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email">
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <b>*</b></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10">
+          <small class="error"></small>
+        </div>
+
+        <fieldset class="field" id="platformField">
+          <legend>Which platform do you want to collaborate on? <b>*</b></legend>
+
+          <label class="choice">
+            <input type="checkbox" name="platform" value="YouTube"> YouTube
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="platform" value="Facebook"> Facebook
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="platform" value="Instagram"> Instagram
+          </label>
+
+          <small class="error"></small>
+        </fieldset>
+
+        <div class="field">
+          <label for="idea">What type of video do you want to create with Contai Comedian?</label>
+          <textarea id="idea" name="idea" rows="8" placeholder="Share your collaboration idea..."></textarea>
+          <small class="count" id="count">0 / 500 words</small>
+          <small class="error"></small>
+        </div>
+
+        <fieldset class="field">
+          <legend>How many stars would you give Contai Comedian?</legend>
+
+          <div class="stars" id="stars">
+            <input type="radio" name="rating" id="s5" value="5">
+            <label for="s5" title="Excellent">&#9733;</label>
+
+            <input type="radio" name="rating" id="s4" value="4">
+            <label for="s4" title="Very Good">&#9733;</label>
+
+            <input type="radio" name="rating" id="s3" value="3">
+            <label for="s3" title="Good">&#9733;</label>
+
+            <input type="radio" name="rating" id="s2" value="2">
+            <label for="s2" title="Fair">&#9733;</label>
+
+            <input type="radio" name="rating" id="s1" value="1">
+            <label for="s1" title="Poor">&#9733;</label>
+          </div>
+
+          <p id="ratingText" aria-live="polite"></p>
+        </fieldset>
+
+        <button class="btn" type="submit">Submit</button>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="success" id="success" role="status" aria-live="polite" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="45"></circle>
+          <path d="M28 52 L44 68 L74 36"></path>
+        </svg>
+
+        <h2 id="thanks">Thank You!</h2>
+
+        <p>Your collaboration request has been submitted successfully. We will get back to you soon.</p>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

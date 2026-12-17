@@ -162,14 +162,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
-const cwu=document.getElementById('cwu');
-cwu.addEventListener('click',function(){
-  alert("This Feature is not avelable right now !!")
-})
-const cw=document.getElementById('cw');
-cw.addEventListener('click',function(){
-  alert("This Feature is not avelable right now !!")
-})
 const c=document.getElementById('contai');
 let word="ontai Comedian";
 let type=true;
